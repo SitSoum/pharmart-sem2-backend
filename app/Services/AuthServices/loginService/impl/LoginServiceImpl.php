@@ -98,7 +98,7 @@ class LoginServiceImpl implements LoginService
             throw new \Exception('User not found');
         }
 
-        // 🔥 CREATE JWT WITH CLAIMS (same as Google)
+        //  CREATE JWT WITH CLAIMS (same as Google)
         $token = JWTAuth::claims([
             'role' => $user->role,
             'onboarding' => $user->onboarding_completed ?? 0,
