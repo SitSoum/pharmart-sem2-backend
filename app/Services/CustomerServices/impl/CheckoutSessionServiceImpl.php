@@ -296,7 +296,7 @@ class CheckoutSessionServiceImpl implements CheckoutSessionServiceInterface
                         'order_number' => $order->order_number,
                         'customer_id' => $customerId,
                         'title' => 'Pharmart: New Order Received',
-                        'message' => "A new order number {$order->order_number} | order ID#{$order->id} has been placed.",
+                        'message' => "A new order {$order->order_number} has been placed.",
                         'total' => $order->total,
                         'mail' => true,
                     ]

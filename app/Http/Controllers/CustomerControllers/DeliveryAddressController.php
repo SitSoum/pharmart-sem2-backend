@@ -25,6 +25,12 @@ class DeliveryAddressController extends Controller
 	{
 		try {
 
+			// OpenStreetMap pin link from the app's map picker:
+			// https://www.openstreetmap.org/?mlat=LAT&mlon=LNG#map=17/LAT/LNG
+			if (preg_match('/[?&]mlat=(-?\d+(?:\.\d+)?)&mlon=(-?\d+(?:\.\d+)?)/', $url, $matches)) {
+				return [(float) $matches[1], (float) $matches[2]];
+			}
+
 			// =====================================
 			// EXPAND SHORT GOOGLE MAP URL
 			// =====================================
